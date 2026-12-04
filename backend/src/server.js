@@ -9,7 +9,9 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:3000' }));
+app.use(cors({
+  origin: ['http://localhost:3000', 'http://localhost:3001']
+}));
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'EduManage API' }));
